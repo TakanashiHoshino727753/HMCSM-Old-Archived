@@ -1,0 +1,81 @@
+﻿备份失败清单 12/13/2026 19:36:18
+FAILED DIRECTORY: /storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/鏃犱綑
+adb.exe : adb: error: failed to stat remote object '/storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/閺冪姳缍?: No such file
+ or directory
+所在位置 D:\Users\Administrator\Desktop\adb-backup.ps1:52 字符: 21
++         $output = @(& adb pull "$Remote" "$parent" 2>&1)
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb: error: fai...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+FAILED DIRECTORY: /storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/閭﹂偊鍜旈偊
+adb.exe : adb: error: failed to stat remote object '/storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/闁箓鍋婇崪鏃堝亰': No such
+ file or directory
+所在位置 D:\Users\Administrator\Desktop\adb-backup.ps1:52 字符: 21
++         $output = @(& adb pull "$Remote" "$parent" 2>&1)
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb: error: fai...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+FAILED DIRECTORY: /storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/浣曟剰鍛?
+adb.exe : adb: error: failed to stat remote object '/storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/娴ｆ洘鍓伴崨?': No such f
+ile or directory
+所在位置 D:\Users\Administrator\Desktop\adb-backup.ps1:52 字符: 21
++         $output = @(& adb pull "$Remote" "$parent" 2>&1)
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb: error: fai...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+FAILED DIRECTORY: /storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/鏆楀尯绐佸洿
+adb.exe : adb: error: failed to stat remote object '/storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/閺嗘灏粣浣告纯': No such
+ file or directory
+所在位置 D:\Users\Administrator\Desktop\adb-backup.ps1:52 字符: 21
++         $output = @(& adb pull "$Remote" "$parent" 2>&1)
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb: error: fai...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+FAILED DIRECTORY: /storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/涓夎娲茶鍔?
+adb.exe : adb: error: failed to stat remote object '/storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/娑撳顫楀ú鑼额攽閸?': No su
+ch file or directory
+所在位置 D:\Users\Administrator\Desktop\adb-backup.ps1:52 字符: 21
++         $output = @(& adb pull "$Remote" "$parent" 2>&1)
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb: error: fai...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+FAILED DIRECTORY: /storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/灏戝コ鍓嶇嚎
+adb.exe : adb: error: failed to stat remote object '/storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/鐏忔垵銈抽崜宥囧殠': No such
+ file or directory
+所在位置 D:\Users\Administrator\Desktop\adb-backup.ps1:52 字符: 21
++         $output = @(& adb pull "$Remote" "$parent" 2>&1)
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb: error: fai...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+FAILED DIRECTORY: /storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/鏈姏鍙?
+adb.exe : adb: error: failed to stat remote object '/storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/閺堫垰濮忛崣?': No such f
+ile or directory
+所在位置 D:\Users\Administrator\Desktop\adb-backup.ps1:52 字符: 21
++         $output = @(& adb pull "$Remote" "$parent" 2>&1)
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb: error: fai...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+FAILED DIRECTORY: /storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/鍖嗗寙閭ｅ勾
+adb.exe : adb: error: failed to stat remote object '/storage/emulated/0/DCIM/Camera/ZuiGalleryGroup/閸栧棗瀵欓柇锝呭嬀': No such
+ file or directory
+所在位置 D:\Users\Administrator\Desktop\adb-backup.ps1:52 字符: 21
++         $output = @(& adb pull "$Remote" "$parent" 2>&1)
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb: error: fai...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
