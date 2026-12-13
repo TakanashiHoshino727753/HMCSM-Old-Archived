@@ -45,7 +45,7 @@ function Invoke-Pull {
     )
 
     $parent = Split-Path $Local -Parent
-    New-Item -ItemType Directory -Force -LiteralPath $parent | Out-Null
+    [System.IO.Directory]::CreateDirectory($parent) | Out-Null
 
     if ($Kind -eq "D") {
         # 目标设为父目录，ADB 会在其中创建对应文件夹
