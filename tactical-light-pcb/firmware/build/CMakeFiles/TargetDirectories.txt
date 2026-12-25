@@ -1,0 +1,3 @@
+/workspace/tactical-light-pcb/firmware/build/CMakeFiles/tactical_light_fw.dir
+/workspace/tactical-light-pcb/firmware/build/CMakeFiles/edit_cache.dir
+/workspace/tactical-light-pcb/firmware/build/CMakeFiles/rebuild_cache.dir

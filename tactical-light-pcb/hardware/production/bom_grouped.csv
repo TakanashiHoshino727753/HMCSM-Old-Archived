@@ -1,0 +1,102 @@
+﻿Quantity,Value,Footprint,LCSC,Description,References
+1,BQ25798RQMR,Package_DFN_QFN:Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm,C2876593,"I2C 1-4S 5A buck-boost charger, NVDC power path",U1
+1,1uH 6A,Inductor_SMD:L_Changjiang_FXL0630,,SW1-SW2 power inductor,L1
+5,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,C1 C2 C4 C5 C6
+2,100nF/25V,Capacitor_SMD:C_0603_1608Metric,,,C3 C7
+13,10uF/16V,Capacitor_SMD:C_0805_2012Metric,,,C8 C9 C10 C11 C12 C14 C15 C24 C31 C40 C41 C43 C44
+9,100nF/16V,Capacitor_SMD:C_0603_1608Metric,,,C13 C25 C28 C29 C32 C35 C36 C42 C45
+1,4.7uF/10V,Capacitor_SMD:C_0603_1608Metric,,,C16
+2,47nF/16V,Capacitor_SMD:C_0603_1608Metric,,,C17 C18
+1,1nF/50V,Capacitor_SMD:C_0603_1608Metric,,,C19
+2,10nF/16V,Capacitor_SMD:C_0603_1608Metric,,,C20 C21
+10,100k,Resistor_SMD:R_0603_1608Metric,,,R1 R2 R15 R18 R21 R22 R24 R40 R42 R43
+1,8.2k 1%,Resistor_SMD:R_0603_1608Metric,,"PROG: 2S, 750kHz",R3
+1,10k 1%,Resistor_SMD:R_0603_1608Metric,,TS pull-up to REGN,R4
+1,10k NTC 103AT,Resistor_SMD:R_0603_1608Metric,,Battery NTC,RT1
+1,100R,Resistor_SMD:R_0603_1608Metric,,BATP series resistor,R5
+1,10k,Resistor_SMD:R_0603_1608Metric,,I2C SCL pull-up,R6
+1,10k,Resistor_SMD:R_0603_1608Metric,,I2C SDA pull-up,R7
+1,10k,Resistor_SMD:R_0603_1608Metric,,INT pull-up,R8
+1,10k,Resistor_SMD:R_0603_1608Metric,,STAT pull-up,R9
+1,10k,Resistor_SMD:R_0603_1608Metric,,CE pull-down (charge enabled),R10
+1,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,USB Type-C 16P receptacle,J4
+1,3A 1206,Fuse:Fuse_1206_3216Metric,,VBUS fuse,F2
+1,SMBJ12A,Diode_SMD:D_SMB,,VBUS TVS,D4
+1,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USB ESD protection,U7
+1,CH340N,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C2977777,USB-UART bridge (G071 has no USB device peripheral),U8
+1,100nF,Capacitor_SMD:C_0603_1608Metric,,CH340N decoupling,C65
+1,PESD5V0S1BL,Diode_SMD:D_SOD-323,,CC1 ESD,D2
+1,PESD5V0S1BL,Diode_SMD:D_SOD-323,,CC2 ESD,D3
+6,100k 1%,Resistor_SMD:R_0603_1608Metric,,,R11 R16 R19 R44 R45 R46
+1,22k 1%,Resistor_SMD:R_0603_1608Metric,,,R12
+14,100nF,Capacitor_SMD:C_0603_1608Metric,,,C22 C46 C50 C51 C52 C53 C54 C55 C56 C59 C60 C61 C62 C63
+1,1M,Resistor_SMD:R_0603_1608Metric,,Shield RC to GND,R13
+1,10nF,Capacitor_SMD:C_0603_1608Metric,,Shield RC to GND,C23
+1,TPS562201DDCR,Package_TO_SOT_SMD:SOT-23-6,C90061,3.3V 2A synchronous buck,U3
+2,4.7uH 3A,Inductor_SMD:L_Changjiang_FXL0630,,,L2 L3
+4,22uF/10V,Capacitor_SMD:C_0805_2012Metric,,,C26 C27 C33 C34
+1,30.1k 1%,Resistor_SMD:R_0603_1608Metric,,,R17
+2,22pF C0G,Capacitor_SMD:C_0603_1608Metric,,,C30 C37
+1,TPS562201DDCR,Package_TO_SOT_SMD:SOT-23-6,C90061,5V 2A synchronous buck,U4
+1,18.2k 1%,Resistor_SMD:R_0603_1608Metric,,,R20
+1,5V/3V3 select,Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm,,"Laser supply select: 1-2=5V, 2-3=3V3",JP1
+1,AO3401A,Package_TO_SOT_SMD:SOT-23,C15127,Laser high-side P-MOS switch,Q2
+1,AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,Laser P-MOS gate driver,Q3
+7,1k,Resistor_SMD:R_0603_1608Metric,,,R23 R35 R38 R53 R54 R55 R56
+1,10uF/10V,Capacitor_SMD:C_0805_2012Metric,,,C38
+1,100nF/10V,Capacitor_SMD:C_0603_1608Metric,,,C39
+1,SMF5.0A,Diode_SMD:D_SOD-123F,,Laser rail TVS,D5
+1,LASER 3P,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,,"Laser module: 1=VCC,2=GND,3=EN (optional)",J2
+1,LM3409HVMYX,Package_SO:HVSSOP-10-1EP_3x3mm_P0.5mm_EP1.83x1.89mm,C529298,"P-FET buck LED controller, 75V",U5
+1,AO4407A,Package_SO:SOIC-8_5.3x6.2mm_P1.27mm,C16072,LED buck high-side P-MOS,Q4
+1,10R,Resistor_SMD:R_0603_1608Metric,,PGATE series resistor,R25
+3,0.1R 1% 1206,Resistor_SMD:R_1206_3216Metric,,"Current sense 0.1R, 3 in parallel = 0.0333R",R26 R27 R28
+1,10uH 5A,Inductor_SMD:L_Changjiang_FXL0630,,,L4
+1,SS54,Diode_SMD:D_SMC,,LED buck freewheel Schottky,D1
+1,100k,Resistor_SMD:R_0603_1608Metric,,UVLO top,R29
+1,27k,Resistor_SMD:R_0603_1608Metric,,UVLO bottom,R30
+1,100k,Resistor_SMD:R_0603_1608Metric,,IADJ: 100mV sense threshold,R31
+1,10nF,Capacitor_SMD:C_0603_1608Metric,,,C47
+1,100k,Resistor_SMD:R_0603_1608Metric,,COFF resistor from VOUT,R32
+1,22pF C0G,Capacitor_SMD:C_0603_1608Metric,,COFF capacitor,C48
+1,1uF/16V,Capacitor_SMD:C_0603_1608Metric,,VCC bypass to VIN,C49
+1,100k,Resistor_SMD:R_0603_1608Metric,,EN pull-down (default off),R33
+1,LED 4P,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,,"LED head: 1=LED+,2=LED-,3=NTC,4=NTC-GND",J3
+1,10k 1%,Resistor_SMD:R_0603_1608Metric,,NTC pull-up,R34
+1,BAT 3P,Connector_Molex:Molex_Micro-Fit_3.0_43650-0315_1x03_P3.00mm_Vertical,,"Battery: 1=B+,2=BM,3=B-",J1
+1,5A 1206,Fuse:Fuse_1206_3216Metric,,Battery fuse,F1
+1,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,C116509,2S protection IC 4.28V/2.9V,U2
+1,8205A,Package_SO:TSSOP-8_4.4x3mm_P0.65mm,C181100,Dual N-MOSFET for 2S protection,Q1
+2,330R,Resistor_SMD:R_0603_1608Metric,,,R36 R37
+1,100R 1206,Resistor_SMD:R_1206_3216Metric,,Cell1 balance bleed,R39
+1,AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,Cell1 balance N-MOS,Q5
+1,100R 1206,Resistor_SMD:R_1206_3216Metric,,Cell2 balance bleed,R41
+1,AO3401A,Package_TO_SOT_SMD:SOT-23,C15127,Cell2 balance P-MOS,Q6
+1,AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,Cell2 balance level shift,Q7
+1,47k 1%,Resistor_SMD:R_0603_1608Metric,,,R47
+1,STM32G071RBT6,Package_QFP:LQFP-64_10x10mm_P0.5mm,C432213,"Cortex-M0+ 128KB, UCPD1/2 (no USB device peripheral)",U6
+1,4.7uF,Capacitor_SMD:C_0603_1608Metric,,,C57
+1,1uF,Capacitor_SMD:C_0603_1608Metric,,,C58
+1,10k,Resistor_SMD:R_0603_1608Metric,,NRST pull-up,R48
+1,10k,Resistor_SMD:R_0603_1608Metric,,BOOT0 pull-down,R49
+1,10k,Resistor_SMD:R_0603_1608Metric,,Button pull-up,R50
+1,PESD3V3S1BL,Diode_SMD:D_SOD-323,,Button ESD,D7
+1,TL3342,Button_Switch_SMD:SW_SPST_TL3342,,,SW1
+1,10k,Resistor_SMD:R_0603_1608Metric,,Remote pull-up,R51
+1,PESD3V3S1BL,Diode_SMD:D_SOD-323,,Remote ESD,D6
+1,1k,Resistor_SMD:R_0603_1608Metric,,Remote series resistor,R52
+1,REMOTE 2.5mm,tactical:Jack_2.5mm_Mono_THT,,,J5
+1,RED,LED_SMD:LED_0603_1608Metric,,,LED1
+1,YELLOW,LED_SMD:LED_0603_1608Metric,,,LED2
+2,GREEN,LED_SMD:LED_0603_1608Metric,,,LED3 LED4
+1,SWD 5P,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,,"SWD: 1=3V3,2=SWDIO,3=SWCLK/BOOT0,4=NRST,5=GND",J6
+1,1M,Resistor_SMD:R_0603_1608Metric,,Chassis to GND DC leak,R57
+1,1nF/50V,Capacitor_SMD:C_0603_1608Metric,,Chassis to GND HF,C64
+1,NRST,TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm,,,TP1
+1,BOOT0,TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm,,,TP2
+1,DBG_TX,TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm,,,TP3
+1,DBG_RX,TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm,,,TP4
+1,GND,TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm,,,TP5
+1,3V3,TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm,,,TP6
+1,CHASSIS,TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm,,,TP7
+4,M2.5,MountingHole:MountingHole_2.7mm_M2.5_ISO14580_Pad,,,H1 H2 H3 H4
