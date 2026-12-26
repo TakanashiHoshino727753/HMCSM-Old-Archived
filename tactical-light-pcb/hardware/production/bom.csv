@@ -1,0 +1,152 @@
+Reference,Value,Footprint,MPN,LCSC,Note
+U1,STM32G0B1RBT6,Package_QFP:LQFP-64_10x10mm_P0.5mm,STM32G0B1RBT6,,"LQFP64, USB_DRD_FS + UCPD1"
+U2,BQ25798RQMR,Package_DFN_QFN:Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm,BQ25798RQMR,,"4A buck-boost 2S charger, I2C"
+U3,LM3409HVMYX,Package_SO:MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm,LM3409HVMYX,C529298,P-FET buck LED controller
+U4,TPS562201DDCR,Package_TO_SOT_SMD:SOT-23-6,TPS562201DDCR,C90061,3.3 V 2 A buck
+U5,TPS562201DDCR,Package_TO_SOT_SMD:SOT-23-6,TPS562201DDCR,C90061,5 V 2 A buck
+U6,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,HY2120-CB,C116509,2S overcharge/overdischarge/overcurrent
+U7,8205A,Package_SO:TSSOP-8_4.4x3mm_P0.65mm,8205A,C181100,Dual N-MOS low-side protection switch
+U8,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,,USB D+/D- ESD protection
+U9,TCPP01-M12,Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.5mm_EP1.45x1.45mm,TCPP01-M12,,"USB-C CC OVP + VBUS OVP/ESD, external N-MOS gate driver"
+T1,AO3400A,Package_TO_SOT_SMD:SOT-23,AO3400A,,"USB-C VBUS N-MOSFET (drain=connector, source=system)"
+Q1,AOD4185,Package_TO_SOT_SMD:TO-252-2,AOD4185,,"P-MOS high-side LED buck switch, -40V/-30A"
+Q2,AO3401,Package_TO_SOT_SMD:SOT-23,AO3401,,Laser high-side load switch
+Q3,2N7002,Package_TO_SOT_SMD:SOT-23,2N7002,,Laser P-MOS gate driver
+Q4,AO3401,Package_TO_SOT_SMD:SOT-23,AO3401,,Cell 1 balance P-MOS
+Q5,2N7002,Package_TO_SOT_SMD:SOT-23,2N7002,,Cell 1 balance N-MOS level shift
+Q6,AO3401,Package_TO_SOT_SMD:SOT-23,AO3401,,Cell 2 balance P-MOS
+Q7,2N7002,Package_TO_SOT_SMD:SOT-23,2N7002,,Cell 2 balance N-MOS level shift
+D1,SS54,Diode_SMD:D_SMC,SS54,,5 A 40 V Schottky freewheel diode
+D2,SMBJ12A,Diode_SMD:D_SMB,SMBJ12A,,"VBUS TVS, 12 V standoff"
+L1,4.7uH,Inductor_SMD:L_Bourns_SRN6045TA,SRN6045TA-4R7M,,"3.3 V buck inductor, >=4 A"
+L2,4.7uH,Inductor_SMD:L_Bourns_SRN6045TA,SRN6045TA-4R7M,,"5 V buck inductor, >=4 A"
+L3,10uH,Inductor_SMD:L_12x12mm_H6mm,12x12mm 10uH >=6A,,LED buck inductor
+L4,2.2uH,Inductor_SMD:L_Bourns_SRN8040TA,SRN8040TA-2R2M,,"BQ25798 buck-boost inductor, >=6 A"
+LED1,Red,LED_SMD:LED_0603_1608Metric,,,Battery low
+LED2,Yellow,LED_SMD:LED_0603_1608Metric,,,Battery mid
+LED3,Green,LED_SMD:LED_0603_1608Metric,,,Battery good
+LED4,Green,LED_SMD:LED_0603_1608Metric,,,Battery full
+J1,LED 4P,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,,,LED head: LED+/LED-/NTC/NTC-GND
+J2,BAT 3P,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,,,2S pack: B+/BM/B-
+J3,LASER 3P,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,,,"Laser module, 2-wire or 3-wire"
+J4,USB-C 16P,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,TYPE-C-31-M-12,C165948,"USB-C receptacle, USB2.0 + PD"
+J5,SWD 2x3,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical,,,SWD + NRST
+J6,KEY 2.5mm,tactical:Jack_2.5mm_Mono_THT,,,2.5 mm mono remote switch jack
+JP1,LASER VCC,Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm,,,"Laser supply select, default 5 V (1-2)"
+JP2,BOOT0,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,,Close to force ROM DFU at reset
+H1,M2,MountingHole:MountingHole_2.2mm_M2_Pad,,,"Chassis mounting hole, isolated from GND by 1M//1nF"
+H2,M2,MountingHole:MountingHole_2.2mm_M2_Pad,,,"Chassis mounting hole, isolated from GND by 1M//1nF"
+H3,M2,MountingHole:MountingHole_2.2mm_M2_Pad,,,"Chassis mounting hole, isolated from GND by 1M//1nF"
+H4,M2,MountingHole:MountingHole_2.2mm_M2_Pad,,,"Chassis mounting hole, isolated from GND by 1M//1nF"
+R1,100R,Resistor_SMD:R_0603_1608Metric,100R 1%,,BATP series resistor
+R2,8.2k,Resistor_SMD:R_0603_1608Metric,8.2k 1%,,"PROG: 2S, 750 kHz"
+R3,10k,Resistor_SMD:R_0603_1608Metric,10k 1%,,TS divider top (fixed 25 C)
+R4,10k,Resistor_SMD:R_0603_1608Metric,10k 1%,,TS divider bottom
+R5,10k,Resistor_SMD:R_0603_1608Metric,10k,,I2C pull-up
+R6,10k,Resistor_SMD:R_0603_1608Metric,10k,,I2C pull-up
+R7,10k,Resistor_SMD:R_0603_1608Metric,10k,,INT pull-up
+R8,10k,Resistor_SMD:R_0603_1608Metric,10k,,STAT pull-up
+R9,100k,Resistor_SMD:R_0603_1608Metric,100k,,"CE pull-up, default charge off"
+C1,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,VBUS input cap
+C2,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,VBUS input cap
+C3,100nF,Capacitor_SMD:C_0603_1608Metric,,,VBUS HF decoupling
+C4,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,PMID cap
+C5,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,PMID cap
+C6,100nF,Capacitor_SMD:C_0603_1608Metric,,,PMID HF decoupling
+C7,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,SYS bulk cap
+C8,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,SYS bulk cap
+C9,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,SYS bulk cap
+C10,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,SYS bulk cap
+C11,100nF,Capacitor_SMD:C_0603_1608Metric,,,SYS HF decoupling
+C12,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,BAT cap
+C13,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,BAT cap
+C14,4.7uF/10V,Capacitor_SMD:C_0805_2012Metric,,,REGN LDO cap
+C15,47nF,Capacitor_SMD:C_0603_1608Metric,,,BTST1 bootstrap
+C16,47nF,Capacitor_SMD:C_0603_1608Metric,,,BTST2 bootstrap
+C17,1nF,Capacitor_SMD:C_0603_1608Metric,,,SDRV cap (no ship FET)
+C18,100nF,Capacitor_SMD:C_0603_1608Metric,,,TS filter
+C19,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,3V3 buck input
+C20,100nF,Capacitor_SMD:C_0603_1608Metric,,,3V3 buck input HF
+C21,100nF,Capacitor_SMD:C_0603_1608Metric,,,3V3 buck bootstrap
+C22,22uF/10V,Capacitor_SMD:C_1206_3216Metric,,,3V3 output
+C23,22uF/10V,Capacitor_SMD:C_1206_3216Metric,,,3V3 output
+C24,100nF,Capacitor_SMD:C_0603_1608Metric,,,3V3 output HF
+R10,100k,Resistor_SMD:R_0603_1608Metric,100k,,3V3 EN divider top
+R11,100k,Resistor_SMD:R_0603_1608Metric,100k,,3V3 EN divider bottom
+R12,100k,Resistor_SMD:R_0603_1608Metric,100k 1%,,3V3 FB top
+R13,30.1k,Resistor_SMD:R_0603_1608Metric,30.1k 1%,,3V3 FB bottom
+C25,22pF,Capacitor_SMD:C_0603_1608Metric,,,3V3 feed-forward
+C26,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,5V buck input
+C27,100nF,Capacitor_SMD:C_0603_1608Metric,,,5V buck input HF
+C28,100nF,Capacitor_SMD:C_0603_1608Metric,,,5V buck bootstrap
+C29,22uF/10V,Capacitor_SMD:C_1206_3216Metric,,,5V output
+C30,22uF/10V,Capacitor_SMD:C_1206_3216Metric,,,5V output
+C31,100nF,Capacitor_SMD:C_0603_1608Metric,,,5V output HF
+R14,100k,Resistor_SMD:R_0603_1608Metric,100k,,5V EN divider top
+R15,100k,Resistor_SMD:R_0603_1608Metric,100k,,5V EN divider bottom
+R16,100k,Resistor_SMD:R_0603_1608Metric,100k 1%,,5V FB top
+R17,18.2k,Resistor_SMD:R_0603_1608Metric,18.2k 1%,,5V FB bottom
+C32,22pF,Capacitor_SMD:C_0603_1608Metric,,,5V feed-forward
+C33,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,LED driver input
+C34,10uF/25V,Capacitor_SMD:C_0805_2012Metric,,,LED driver input
+C35,100nF,Capacitor_SMD:C_0603_1608Metric,,,LED driver input HF
+C36,1uF,Capacitor_SMD:C_0603_1608Metric,,,LM3409 VCC cap (VIN referenced)
+C37,22pF,Capacitor_SMD:C_0603_1608Metric,,,LM3409 COFF
+C38,2.2uF/16V,Capacitor_SMD:C_0805_2012Metric,,,LED output cap
+R18,100k,Resistor_SMD:R_0603_1608Metric,100k,,UVLO divider top
+R19,27k,Resistor_SMD:R_0603_1608Metric,27k,,UVLO divider bottom
+R20,100k,Resistor_SMD:R_0603_1608Metric,100k,,IADJ -> 100 mV sense threshold
+R21,100k,Resistor_SMD:R_0603_1608Metric,100k,,"LED EN pull-down, default off"
+R22,100k,Resistor_SMD:R_0603_1608Metric,100k,,ROFF from VO
+R23,0.1R,Resistor_SMD:R_1206_3216Metric,0.1R 1% 1206,,"Current sense 0.1R, three in parallel = 33.3 mOhm"
+R24,0.1R,Resistor_SMD:R_1206_3216Metric,0.1R 1% 1206,,"Current sense 0.1R, three in parallel = 33.3 mOhm"
+R25,0.1R,Resistor_SMD:R_1206_3216Metric,0.1R 1% 1206,,"Current sense 0.1R, three in parallel = 33.3 mOhm"
+R26,100k,Resistor_SMD:R_0603_1608Metric,100k,,PFET gate-source pull-up
+C39,100nF,Capacitor_SMD:C_0603_1608Metric,,,Laser supply decoupling
+R27,100k,Resistor_SMD:R_0603_1608Metric,100k,,Laser PFET gate pull-up
+R28,100k,Resistor_SMD:R_0603_1608Metric,100k,,Laser enable pull-down
+R29,330R,Resistor_SMD:R_0603_1608Metric,330R,,HY2120 VDD filter
+R30,330R,Resistor_SMD:R_0603_1608Metric,330R,,HY2120 VC filter
+R31,2k,Resistor_SMD:R_0603_1608Metric,2k,,HY2120 CS sense resistor
+C40,100nF,Capacitor_SMD:C_0603_1608Metric,,,HY2120 VDD decoupling
+C41,100nF,Capacitor_SMD:C_0603_1608Metric,,,HY2120 VC decoupling
+R32,100R,Resistor_SMD:R_1206_3216Metric,100R 1% 1206,,Cell 1 balance bleed
+R33,100R,Resistor_SMD:R_1206_3216Metric,100R 1% 1206,,Cell 2 balance bleed
+R34,100k,Resistor_SMD:R_0603_1608Metric,100k,,Cell 1 PFET gate pull-up
+R35,100k,Resistor_SMD:R_0603_1608Metric,100k,,Cell 2 PFET gate pull-up
+R36,100k,Resistor_SMD:R_0603_1608Metric,100k,,Cell 1 balance pull-down
+R37,100k,Resistor_SMD:R_0603_1608Metric,100k,,Cell 2 balance pull-down
+R38,100k,Resistor_SMD:R_0603_1608Metric,100k 1%,,Total pack voltage divider top
+R39,33k,Resistor_SMD:R_0603_1608Metric,33k 1%,,Total pack voltage divider bottom
+C42,100nF,Capacitor_SMD:C_0603_1608Metric,,,ADC filter
+R40,100k,Resistor_SMD:R_0603_1608Metric,100k 1%,,Cell 1 voltage divider top
+R41,33k,Resistor_SMD:R_0603_1608Metric,33k 1%,,Cell 1 voltage divider bottom
+C43,100nF,Capacitor_SMD:C_0603_1608Metric,,,ADC filter
+R42,10k,Resistor_SMD:R_0603_1608Metric,10k 1%,,NTC pull-up
+C44,100nF,Capacitor_SMD:C_0603_1608Metric,,,NTC filter
+R43,1k,Resistor_SMD:R_0603_1608Metric,1k,,Red LED current limit
+R44,1k,Resistor_SMD:R_0603_1608Metric,1k,,Yellow LED current limit
+R45,1k,Resistor_SMD:R_0603_1608Metric,1k,,Green LED current limit
+R46,1k,Resistor_SMD:R_0603_1608Metric,1k,,Green LED current limit
+R47,10k,Resistor_SMD:R_0603_1608Metric,10k,,Key pull-up
+C45,100nF,Capacitor_SMD:C_0603_1608Metric,,,Key debounce/filter
+R48,10k,Resistor_SMD:R_0603_1608Metric,10k,,NRST pull-up
+C46,100nF,Capacitor_SMD:C_0603_1608Metric,,,NRST filter
+R49,10k,Resistor_SMD:R_0603_1608Metric,10k,,BOOT0/SWCLK pull-down
+C47,4.7uF/10V,Capacitor_SMD:C_0805_2012Metric,,,MCU VDD bulk
+C48,100nF,Capacitor_SMD:C_0603_1608Metric,,,MCU VDD decoupling
+C49,100nF,Capacitor_SMD:C_0603_1608Metric,,,VREF+ decoupling
+C50,100nF,Capacitor_SMD:C_0603_1608Metric,,,VBAT decoupling
+C51,100nF,Capacitor_SMD:C_0603_1608Metric,,,MCU spare decoupling
+R50,100k,Resistor_SMD:R_0603_1608Metric,100k,,TCPP01 T1 gate-source pull-down
+R51,10k,Resistor_SMD:R_0603_1608Metric,10k 1%,,TCPP01 VBUS OVP divider top
+R52,1.15k,Resistor_SMD:R_0603_1608Metric,1.15k 1%,,TCPP01 VBUS OVP divider bottom (12.1 V)
+R53,10k,Resistor_SMD:R_0603_1608Metric,10k,,TCPP01 FLT pull-up
+C52,100nF/50V,Capacitor_SMD:C_0603_1608Metric,100nF 50V X7R,,TCPP01 VBUS ESD capacitor
+C53,1uF/25V,Capacitor_SMD:C_0805_2012Metric,,,VBUS connector-side bulk
+C54,220pF/25V,Capacitor_SMD:C_0603_1608Metric,220pF 25V,,CC1 line capacitance
+C55,220pF/25V,Capacitor_SMD:C_0603_1608Metric,220pF 25V,,CC2 line capacitance
+C56,1uF/10V,Capacitor_SMD:C_0805_2012Metric,,,TCPP01 VCC decoupling
+C57,100nF,Capacitor_SMD:C_0603_1608Metric,,,TCPP01 VCC HF decoupling
+R54,1M,Resistor_SMD:R_0603_1608Metric,1M,,Chassis bleed resistor
+C58,1nF/50V,Capacitor_SMD:C_0603_1608Metric,,,Chassis RF capacitor

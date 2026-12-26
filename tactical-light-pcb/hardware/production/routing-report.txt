@@ -1,0 +1,48 @@
+Tactical Light Controller — Routing / DRC Summary
+================================================
+
+Design:          tactical-light.kicad_pcb
+Board:           40 x 62 mm, 6 layers, 1.6 mm
+Stackup:         F.Cu / In1 GND / In2 SYS / In3 BAT_P / In4 GND / B.Cu
+Components:      151 footprints (incl. 4 mounting holes)
+Nets:            86 signal/power nets (netlist exports 123 incl. unconnected pins)
+Tracks:          1625 track segments
+Vias:            219
+Zones:           6 (GND x4, SYS x1, BAT_P x1)
+
+Routing:
+  Tool:          FreeRouting CLI 2.6.0
+  Input:         tactical-light.dsn
+  Output:        tactical-light.ses
+  Result:        0 unrouted, 0 violations (final open-escape fallback)
+  Notes:         Multi-strategy fallback was required on the dense 40 x 62 mm
+                 double-sided layout; SES imported into KiCad 9 and all zones
+                 filled afterwards.
+
+DRC (kicad-cli pcb drc):
+  Violations:    0
+  Unconnected:   0
+  Report:        drc-final.rpt
+
+ERC (kicad-cli sch erc):
+  Violations:    0
+  Report:        erc.rpt
+
+Track widths:
+  Default:       0.25 mm
+  BQ_BATP:       0.25 mm (all segments)
+  Min width:     0.15 mm (short necks on BQ_PROG/CHG_SCL/etc.)
+  Vias:          0.45 mm pad / 0.20 mm drill
+  Clearance:     0.15 mm
+  Edge:          0.05 mm
+
+Protection:
+  CC/VBUS OVP:   TCPP01-M12 + AO3400A high-side N-MOS; VBUS OVP ~12.1 V;
+                 CC OVP, ESD, dead-battery management; DB/ on PB13, FLT/ on PB14.
+
+Power delivery:
+  SYS:           In2 full-board copper pour
+  BAT_P:         In3 full-board copper pour
+  GND:           F.Cu, In1, In4, B.Cu copper pours
+  LED_SW/PLUS:   0.25 mm routed tracks + component pads; 2 oz copper recommended
+                 for continuous 3 A operation.

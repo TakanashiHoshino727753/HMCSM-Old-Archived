@@ -1,0 +1,32 @@
+Drill report for tactical-light.kicad_pcb
+Created on 2026-12-26T12:36:36+0800
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  In1.Cu                    in1
+    L3 :  In2.Cu                    in2
+    L4 :  In3.Cu                    in3
+    L5 :  In4.Cu                    in4
+    L6 :  B.Cu                      back
+
+
+Drill file 'tactical-light.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.200mm  0.0079"  (219 holes)
+    T2  0.600mm  0.0236"  (4 holes)  (with 4 slots)
+    T3  0.950mm  0.0374"  (10 holes)
+    T4  1.000mm  0.0394"  (6 holes)
+    T5  1.200mm  0.0472"  (2 holes)
+    T6  2.200mm  0.0866"  (4 holes)
+
+    Total plated holes count 245
+
+
+Not plated through holes are merged with plated holes
+    unplated through holes:
+    =============================================================
+    T7  0.650mm  0.0256"  (2 holes)
+
+    Total unplated holes count 2
