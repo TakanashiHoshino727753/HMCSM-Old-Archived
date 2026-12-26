@@ -17,5 +17,10 @@ if fp:
     for pad in fp.Pads():
         if pad.GetNumber() in ('10', '11', '27'):
             pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+fp = b.FindFootprintByReference('R52')
+if fp:
+    for pad in fp.Pads():
+        if pad.GetNumber() == '2':
+            pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 pcbnew.SaveBoard(PCB, b)
 print('saved')

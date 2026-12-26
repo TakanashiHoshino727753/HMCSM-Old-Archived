@@ -75,8 +75,30 @@ ANCHORS = {
 }
 
 
+# Original orientation: J1/J2 stay on the top edge; move the USB-C / TCPP01
+# cluster to the left edge and relocate the two buck converters to the
+# bottom-center area freed by the old USB-C cluster.
+FIXED.update({
+    "J4": (5.27, 31.0, 270, "top"),
+    "U9": (13.0, 27.0, 0, "top"),
+    "T1": (13.5, 32.0, 0, "top"),
+    "D2": (13.5, 39.5, 180, "bottom"),
+    "U8": (13.0, 26.5, 0, "bottom"),
+    "U5": (15.0, 51.5, 0, "top"),
+    "L2": (19.5, 57.0, 0, "top"),
+    "U4": (25.0, 51.5, 0, "top"),
+    "L1": (27.5, 57.0, 0, "top"),
+})
+ANCHORS["tcpp"] = (14.0, 29.0)
+ANCHORS["buck5"] = (17.0, 54.0)
+ANCHORS["buck3"] = (25.0, 54.0)
+
+
 def group_for(comp):
     note = comp.get("note", "").lower()
+    if ("tcpp" in note or "connector-side" in note or "cc1 line" in note
+            or "cc2 line" in note or "vbus ovp" in note):
+        return "tcpp"
     if any(k in note for k in ("vb", "pmid", "regn", "btst", "sdrv", "ts ", "prog", "batp", "i2c", "int pull", "stat pull", "ce pull")):
         return "bq"
     if any(k in note for k in ("3v3", "buck3")):
@@ -87,9 +109,6 @@ def group_for(comp):
         return "led"
     if "laser" in note:
         return "laser"
-    if ("tcpp" in note or "connector-side" in note or "cc1 line" in note
-            or "cc2 line" in note or "vbus ovp" in note):
-        return "tcpp"
     if any(k in note for k in ("hy2120", "cell 1", "cell 2", "balance")):
         return "protect"
     if any(k in note for k in ("total pack", "ntc", "red led", "yellow led", "green led", "key", "adc")):

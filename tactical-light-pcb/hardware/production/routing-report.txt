@@ -6,18 +6,17 @@ Board:           40 x 62 mm, 6 layers, 1.6 mm
 Stackup:         F.Cu / In1 GND / In2 SYS / In3 BAT_P / In4 GND / B.Cu
 Components:      151 footprints (incl. 4 mounting holes)
 Nets:            86 signal/power nets (netlist exports 123 incl. unconnected pins)
-Tracks:          1625 track segments
-Vias:            219
+Tracks:          1535 track segments
+Vias:            220
 Zones:           6 (GND x4, SYS x1, BAT_P x1)
 
 Routing:
   Tool:          FreeRouting CLI 2.6.0
   Input:         tactical-light.dsn
   Output:        tactical-light.ses
-  Result:        0 unrouted, 0 violations (final open-escape fallback)
-  Notes:         Multi-strategy fallback was required on the dense 40 x 62 mm
-                 double-sided layout; SES imported into KiCad 9 and all zones
-                 filled afterwards.
+  Result:        0 unrouted, 0 violations (single auto-routing pass)
+  Notes:         J1/J2 on top edge, USB-C on left edge. SES imported into
+                 KiCad 9 and all zones filled afterwards.
 
 DRC (kicad-cli pcb drc):
   Violations:    0
@@ -31,7 +30,8 @@ ERC (kicad-cli sch erc):
 Track widths:
   Default:       0.25 mm
   BQ_BATP:       0.25 mm (all segments)
-  Min width:     0.15 mm (short necks on BQ_PROG/CHG_SCL/etc.)
+  Min width:     0.15 mm (two short GND necks at U9 EP; 0.187-0.20 mm
+                 short necks at U2/U3 pins)
   Vias:          0.45 mm pad / 0.20 mm drill
   Clearance:     0.15 mm
   Edge:          0.05 mm
