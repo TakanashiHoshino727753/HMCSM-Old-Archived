@@ -34,6 +34,8 @@ FIXED = {
     "U6": (10.0, 15.0, 0, "top"),
     "U7": (10.0, 10.0, 0, "top"),
     "U8": (12.0, 55.0, 0, "bottom"),
+    "U9": (29.0, 57.5, 0, "top"),
+    "T1": (29.0, 53.5, 0, "top"),
     "Q1": (24.0, 27.0, 0, "top"),
     "Q2": (31.0, 39.0, 0, "bottom"),
     "Q3": (31.0, 43.0, 0, "bottom"),
@@ -76,6 +78,7 @@ ANCHORS = {
     "sense": (18.0, 10.0),
     "mcu": (23.0, 40.0),
     "chassis": (8.0, 56.0),
+    "tcpp": (29.0, 55.0),
 }
 
 
@@ -92,6 +95,9 @@ def group_for(comp):
         return "led"
     if "laser" in note:
         return "laser"
+    if ("tcpp" in note or "connector-side" in note or "cc1 line" in note
+            or "cc2 line" in note or "vbus ovp" in note):
+        return "tcpp"
     if any(k in note for k in ("hy2120", "cell 1", "cell 2", "balance")):
         return "protect"
     if any(k in note for k in ("total pack", "ntc", "red led", "yellow led", "green led", "key", "adc")):

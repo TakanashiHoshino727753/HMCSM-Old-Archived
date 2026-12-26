@@ -65,6 +65,10 @@
 #define UCPD_DBCC1_PIN    GPIO_PIN_9
 #define UCPD_DBCC2_PORT   GPIOA
 #define UCPD_DBCC2_PIN    GPIO_PIN_10
+#define TCPP_DB_PORT      GPIOB
+#define TCPP_DB_PIN       GPIO_PIN_13
+#define TCPP_FLT_PORT     GPIOB
+#define TCPP_FLT_PIN      GPIO_PIN_14
 
 /* Battery / temperature thresholds. */
 #define PACK_WARN_MV      6600U

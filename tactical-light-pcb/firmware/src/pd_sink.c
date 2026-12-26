@@ -19,6 +19,7 @@ static volatile uint32_t pd_last_ms = 0U;
 static uint32_t pd_pdos[7];
 static uint8_t pd_pdo_count = 0U;
 static uint8_t pd_try_count = 0U;
+static uint8_t pd_force_5v = 0U;
 
 static void pd_send_raw(uint16_t header, const uint32_t *data, uint8_t num_do)
 {
@@ -68,7 +69,7 @@ static uint8_t pd_select_pdo(uint16_t *mv, uint16_t *ma)
         if ((pdo & 0xC0000000U) != 0U) continue; /* fixed supply only */
         uint16_t v = (uint16_t)((pdo & 0x3FFU) * 50U);
         uint16_t c = (uint16_t)(((pdo >> 10) & 0x3FFU) * 10U);
-        if (v == 9000U && c >= 1500U) {
+        if (!pd_force_5v && v == 9000U && c >= 1500U) {
             best = (uint8_t)(i + 1U);
             best_mv = v;
             best_ma = (c > 2000U) ? 2000U : c;
@@ -107,6 +108,7 @@ static void pd_handle_message(const uint8_t *buf, uint16_t len)
                        | ((uint32_t)buf[off + 3] << 24);
         }
         pd_try_count = 0U;
+        pd_force_5v = 0U;
         pd_state = PD_STATE_SEND_REQUEST;
         return;
     }
@@ -119,9 +121,24 @@ static void pd_handle_message(const uint8_t *buf, uint16_t len)
     }
     if (msg_type == 4U) { /* Reject */
         if (pd_state == PD_STATE_WAIT_ACCEPT) {
-            pd_state = PD_STATE_ATTACHED;
-            pd_try_count++;
+            pd_force_5v = 1U;
+            pd_state = PD_STATE_SEND_REQUEST;
+            pd_last_ms = HAL_GetTick();
         }
+        return;
+    }
+    if (msg_type == 12U) { /* Wait */
+        if (pd_state == PD_STATE_WAIT_ACCEPT || pd_state == PD_STATE_WAIT_PSRDY) {
+            pd_last_ms = HAL_GetTick();
+        }
+        return;
+    }
+    if (msg_type == 13U) { /* Soft_Reset */
+        pd_state = PD_STATE_ATTACHED;
+        pd_voltage_mv = 5000U;
+        pd_current_ma = 500U;
+        pd_try_count = 0U;
+        pd_force_5v = 0U;
         return;
     }
     if (msg_type == 6U) { /* PS_RDY */
@@ -219,12 +236,16 @@ void pd_sink_task(void)
     }
     case PD_STATE_WAIT_ACCEPT:
         if (now - pd_last_ms > 1000U) {
+            pd_try_count++;
+            if (pd_try_count >= 3U) pd_force_5v = 1U;
             pd_state = PD_STATE_SEND_REQUEST;
             pd_last_ms = now;
         }
         break;
     case PD_STATE_WAIT_PSRDY:
         if (now - pd_last_ms > 1500U) {
+            pd_try_count++;
+            if (pd_try_count >= 3U) pd_force_5v = 1U;
             pd_state = PD_STATE_SEND_REQUEST;
             pd_last_ms = now;
         }

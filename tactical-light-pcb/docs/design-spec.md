@@ -28,22 +28,41 @@ USB-C (PD 9V/2A) ──► BQ25798 (2S charger + power path) ──► SYS (6.0�
 |---|---|---|
 | CC1 | PA8 (pin 36) | UCPD1_CC1 |
 | CC2 | PB15 (pin 35) | UCPD1_CC2 |
-| DBCC1 | PA9 (pin 37) | 与 CC1 短接，死电池 Rd |
-| DBCC2 | PA10 (pin 42) | 与 CC2 短接，死电池 Rd |
+| DBCC1 | PA9 (pin 37) | 未使用（NC，死电池由 TCPP01 管理） |
+| DBCC2 | PA10 (pin 42) | 未使用（NC，死电池由 TCPP01 管理） |
+| TCPP_DB | PB13 (pin 33) | TCPP01 DB/，上电后拉高释放死电池钳位 |
+| TCPP_FLT | PB14 (pin 34) | TCPP01 FLT/ 开漏故障输出，10 k 上拉 |
 | USB_DM | PA11 (pin 43) | USB_DRD_FS |
 | USB_DP | PA12 (pin 44) | USB_DRD_FS |
 
-- USB-C VBUS 引脚 A4/A9/B4/B9 并联；GND A1/A12/B1/B12 并联；S1 接 CHASSIS。
-- VBUS 加 SMBJ12A TVS、2×10 µF + 100 nF。
+- USB-C VBUS 引脚 A4/A9/B4/B9 并联为 **VBUS_CONN**；GND A1/A12/B1/B12 并联；S1 接 CHASSIS。
+- VBUS_CONN 经 SMBJ12A TVS、100 nF/50 V ESD 电容、1 µF/25 V 后进入 TCPP01-M12 + T1 高边 N-MOS，T1 输出为系统 **VBUS**。
 - D+/D− 经 USBLC6-2SC6 做 ESD 保护后进 MCU。
 - 无外部晶振：系统时钟 HSI16 → PLL 64 MHz；USB 时钟 HSI48 + CRS（USB SOF 同步）。
+
+### 2.1.1 CC / VBUS OVP 保护（TCPP01-M12）
+
+- U9：TCPP01-M12，QFN-12 3×3 mm（EP 接 GND），3.3 V 供电。
+- CC 路径：
+  - USB-C A5/B5 → **CC1_CONN/CC2_CONN** → TCPP01 CC1c/CC2c（pin7/pin9）。
+  - TCPP01 CC1/CC2（pin3/pin1）→ MCU PA8/PB15（UCPD1）。
+  - CC1_CONN/CC2_CONN 各 220 pF 到 GND（CC 总电容约 400 pF，符合 USB-PD 200–600 pF）。
+  - TCPP01 内部 CC OVP FET 在 CC 过压时断开，保护 MCU UCPD 引脚。
+- VBUS 路径：
+  - VBUS_CONN → T1 AO3400A 漏极（D）；T1 源极（S）→ 系统 VBUS；T1 栅极（G）→ TCPP01 GATE（pin5）；G–S 100 kΩ 下拉。
+  - TCPP01 IN_GD（pin8）→ VBUS_CONN；SOURCE（pin4）→ VBUS。
+  - VBUS_CTRL（pin6）由 VBUS_CONN 经 10 kΩ/1.15 kΩ 分压设定 OVP 约 12.1 V；超过阈值时 TCPP01 关断 T1 并拉低 FLT/。
+  - FLT/（pin11）开漏，10 kΩ 上拉到 3.3 V，接 MCU PB14。
+  - DB/（pin10）接 MCU PB13：上电复位期间为低，TCPP01 提供死电池 Rd 钳位；固件启动并开启 UCPD Rd 后拉高，关闭死电池钳位并闭合 CC OVP 开关。
+- 该方案同时提供 CC OVP、VBUS OVP、CC/VBUS ESD 和死电池管理。
+- PD 状态机：GoodCRC、Source_Capabilities → Request → Accept → PS_RDY、Reject 回退 5 V、Wait、Soft_Reset、硬复位检测；未实现 PPS/VDM，未做 USB-IF 认证。
 
 ### 2.2 BQ25798 充电
 
 - I2C 地址：0x6B（8 位 0xD6）。
 - PROG：8.2 kΩ 到 GND → 2S、750 kHz。
 - 电感：2.2 µH（SRN8040TA），SW1–SW2。
-- 输入：VBUS 2×10 µF + 100 nF；PMID 2×10 µF + 100 nF。
+- 输入：系统 VBUS（T1 之后）2×10 µF + 100 nF；PMID 2×10 µF + 100 nF。
 - 输出：SYS 4×10 µF + 100 nF；BAT 2×10 µF。
 - REGN：4.7 µF；BTST1/2：47 nF；SDRV：1 nF 到 GND。
 - BATP：100 Ω 到 BAT_P。
@@ -132,13 +151,14 @@ USB-C (PD 9V/2A) ──► BQ25798 (2S charger + power path) ──► SYS (6.0�
   - J3：JST XH 3P，激光。
   - J5：2×3 2.54 mm SWD（3V3/SWDIO/SWCLK/NRST/GND/GND）。
   - JP2：BOOT0 焊锡跳线，短接 3V3 强制 ROM DFU。
-- 最小规则：间距 0.15 mm，板边 0.05 mm，孔间距 0.2 mm，最小线宽 0.125 mm，过孔 0.45/0.20 mm。
+- 最小规则：间距 0.15 mm，板边 0.05 mm，孔间距 0.2 mm，最小线宽 0.15 mm，过孔 0.45/0.20 mm。
 
 ## 7. 设计数据统计
 
-- 器件：139 个（含 4 个安装孔）。
-- 网络：79 个（网表导出 80 个含空网络）。
-- 走线：1404 段；过孔：210 个。
+- 器件：151 个（含 4 个安装孔）。
+- 网络：86 个（网表导出 123 个含未连接引脚网络）。
+- 走线：1625 段；过孔：219 个。
 - 铺铜：6 个（F/B/In1/In4 GND，In2 SYS，In3 BAT_P）。
 - 原理图 ERC：0 违规。
 - PCB DRC：0 违规，0 未连接。
+- BQ_BATP：全部 0.25 mm。

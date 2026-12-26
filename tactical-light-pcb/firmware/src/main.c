@@ -106,6 +106,19 @@ void MX_GPIO_Init(void)
     gpio.Pull = GPIO_PULLUP;
     HAL_GPIO_Init(GPIOB, &gpio);
 
+    /* TCPP01-M12: DB/ low at boot (dead-battery clamp active), FLT/ input. */
+    gpio.Pin = TCPP_DB_PIN;
+    gpio.Mode = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(TCPP_DB_PORT, &gpio);
+    HAL_GPIO_WritePin(TCPP_DB_PORT, TCPP_DB_PIN, GPIO_PIN_RESET);
+
+    gpio.Pin = TCPP_FLT_PIN;
+    gpio.Mode = GPIO_MODE_INPUT;
+    gpio.Pull = GPIO_PULLUP;
+    HAL_GPIO_Init(TCPP_FLT_PORT, &gpio);
+
     /* CHG_QON: internal pull-up in BQ25798; keep MCU pin input. */
     gpio.Pin = CHG_QON_PIN;
     gpio.Mode = GPIO_MODE_INPUT;
@@ -193,6 +206,8 @@ int main(void)
     MX_TIM2_Init();
     adc_init();
     pd_sink_init();
+    /* UCPD Rd is now enabled; release TCPP01 dead-battery clamp and close CC switches. */
+    HAL_GPIO_WritePin(TCPP_DB_PORT, TCPP_DB_PIN, GPIO_PIN_SET);
     MX_USB_Device_Init();
     app_init();
 

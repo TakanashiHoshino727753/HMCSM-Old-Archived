@@ -35,6 +35,7 @@ static uint16_t cell1_mv = 0U;
 static uint16_t cell2_mv = 0U;
 static float ntc_c = 25.0f;
 static bq25798_state_t chg;
+static uint8_t tcpp_fault = 0U;
 
 static uint8_t bal_active = 0U;
 static uint8_t bal_cell = 0U;
@@ -187,11 +188,12 @@ static void send_status(void)
 {
     char buf[192];
     snprintf(buf, sizeof(buf),
-             "BAT=%umV C1=%umV C2=%umV NTC=%.1fC LED=%u LASER=%u PD=%s %umV/%umA CHG=%s\r\n",
+             "BAT=%umV C1=%umV C2=%umV NTC=%.1fC LED=%u LASER=%u PD=%s %umV/%umA CHG=%s TCPP=%s\r\n",
              pack_mv, cell1_mv, cell2_mv, ntc_c, (unsigned)led_mode, (unsigned)laser_on,
              pd_sink_ready() ? "contract" : "none",
              pd_sink_voltage_mv(), pd_sink_current_ma(),
-             (chg.present && chg.charging) ? "charging" : "idle");
+             (chg.present && chg.charging) ? "charging" : "idle",
+             tcpp_fault ? "fault" : "ok");
     send_text(buf);
 }
 
@@ -354,6 +356,7 @@ void app_init(void)
     bq25798_enable_charge(false);
 
     sense_update();
+    tcpp_fault = (HAL_GPIO_ReadPin(TCPP_FLT_PORT, TCPP_FLT_PIN) == GPIO_PIN_RESET) ? 1U : 0U;
     last_sense_ms = HAL_GetTick();
     last_charger_ms = last_sense_ms;
     last_pd_ms = last_sense_ms;
@@ -371,6 +374,7 @@ void app_task(void)
     if ((now - last_sense_ms) >= 250U) {
         last_sense_ms = now;
         sense_update();
+        tcpp_fault = (HAL_GPIO_ReadPin(TCPP_FLT_PORT, TCPP_FLT_PIN) == GPIO_PIN_RESET) ? 1U : 0U;
         led_apply();
     }
     if ((now - last_charger_ms) >= 500U) {

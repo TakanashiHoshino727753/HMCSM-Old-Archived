@@ -51,6 +51,10 @@ def sym_key(comp):
         return "8205A"
     if ref == "U8":
         return "USBLC6"
+    if ref == "U9":
+        return "TCPP01"
+    if ref == "T1":
+        return "AO3400"
     if ref == "Q1":
         return "AOD4185"
     if ref in ("Q2", "Q4", "Q6"):

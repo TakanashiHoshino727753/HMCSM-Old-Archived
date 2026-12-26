@@ -7,6 +7,8 @@ U5,TPS562201DDCR,Package_TO_SOT_SMD:SOT-23-6,TPS562201DDCR,C90061,5 V 2 A buck
 U6,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,HY2120-CB,C116509,2S overcharge/overdischarge/overcurrent
 U7,8205A,Package_SO:TSSOP-8_4.4x3mm_P0.65mm,8205A,C181100,Dual N-MOS low-side protection switch
 U8,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,,USB D+/D- ESD protection
+U9,TCPP01-M12,Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.5mm_EP1.45x1.45mm,TCPP01-M12,,"USB-C CC OVP + VBUS OVP/ESD, external N-MOS gate driver"
+T1,AO3400A,Package_TO_SOT_SMD:SOT-23,AO3400A,,"USB-C VBUS N-MOSFET (drain=connector, source=system)"
 Q1,AOD4185,Package_TO_SOT_SMD:TO-252-2,AOD4185,,"P-MOS high-side LED buck switch, -40V/-30A"
 Q2,AO3401,Package_TO_SOT_SMD:SOT-23,AO3401,,Laser high-side load switch
 Q3,2N7002,Package_TO_SOT_SMD:SOT-23,2N7002,,Laser P-MOS gate driver
@@ -136,5 +138,15 @@ C48,100nF,Capacitor_SMD:C_0603_1608Metric,,,MCU VDD decoupling
 C49,100nF,Capacitor_SMD:C_0603_1608Metric,,,VREF+ decoupling
 C50,100nF,Capacitor_SMD:C_0603_1608Metric,,,VBAT decoupling
 C51,100nF,Capacitor_SMD:C_0603_1608Metric,,,MCU spare decoupling
-R50,1M,Resistor_SMD:R_0603_1608Metric,1M,,Chassis bleed resistor
-C52,1nF/50V,Capacitor_SMD:C_0603_1608Metric,,,Chassis RF capacitor
+R50,100k,Resistor_SMD:R_0603_1608Metric,100k,,TCPP01 T1 gate-source pull-down
+R51,10k,Resistor_SMD:R_0603_1608Metric,10k 1%,,TCPP01 VBUS OVP divider top
+R52,1.15k,Resistor_SMD:R_0603_1608Metric,1.15k 1%,,TCPP01 VBUS OVP divider bottom (12.1 V)
+R53,10k,Resistor_SMD:R_0603_1608Metric,10k,,TCPP01 FLT pull-up
+C52,100nF/50V,Capacitor_SMD:C_0603_1608Metric,100nF 50V X7R,,TCPP01 VBUS ESD capacitor
+C53,1uF/25V,Capacitor_SMD:C_0805_2012Metric,,,VBUS connector-side bulk
+C54,220pF/25V,Capacitor_SMD:C_0603_1608Metric,220pF 25V,,CC1 line capacitance
+C55,220pF/25V,Capacitor_SMD:C_0603_1608Metric,220pF 25V,,CC2 line capacitance
+C56,1uF/10V,Capacitor_SMD:C_0805_2012Metric,,,TCPP01 VCC decoupling
+C57,100nF,Capacitor_SMD:C_0603_1608Metric,,,TCPP01 VCC HF decoupling
+R54,1M,Resistor_SMD:R_0603_1608Metric,1M,,Chassis bleed resistor
+C58,1nF/50V,Capacitor_SMD:C_0603_1608Metric,,,Chassis RF capacitor

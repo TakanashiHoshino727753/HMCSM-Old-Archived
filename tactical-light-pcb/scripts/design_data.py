@@ -51,6 +51,8 @@ TPS_PIN_NAMES = {1: "GND", 2: "SW", 3: "VIN", 4: "VFB", 5: "EN", 6: "VBST"}
 HY2120_PIN_NAMES = {1: "OD", 2: "OC", 3: "CS", 4: "VC", 5: "VDD", 6: "VSS"}
 FET8205_PIN_NAMES = {1: "D1", 2: "S1", 3: "S1", 4: "G1", 5: "G2", 6: "S2", 7: "S2", 8: "D2"}
 USBLC6_PIN_NAMES = {1: "I/O1", 2: "GND", 3: "I/O2", 4: "I/O2", 5: "VBUS", 6: "I/O1"}
+TCPP01_PIN_NAMES = {1: "CC2", 2: "GND", 3: "CC1", 4: "SOURCE", 5: "GATE", 6: "VBUS_CTRL",
+                    7: "CC1c", 8: "IN_GD", 9: "CC2c", 10: "DB/", 11: "FLT/", 12: "VCC", 13: "EP"}
 PMOS_PIN_NAMES = {1: "G", 2: "S", 3: "D"}
 AOD4185_PIN_NAMES = {1: "G", 2: "D", 3: "S"}
 DIODE_PIN_NAMES = {1: "K", 2: "A"}
@@ -108,9 +110,9 @@ add("U1", "STM32G0B1RBT6", "Package_QFP:LQFP-64_10x10mm_P0.5mm", {
     17: "LED_PWM", 18: "ADC_CELL1", 19: "ADC_TOTAL", 20: "NTC_SENSE",
     21: "LED_RED", 22: "LED_YEL", 23: "LED_GRN1", 24: "LED_GRN2",
     25: None, 26: None, 27: "KEY", 28: "CHG_INT", 29: "CHG_CE",
-    30: "BAL1_EN", 31: "BAL2_EN", 32: "CHG_QON", 33: None, 34: None,
-    35: "CC2", 36: "CC1", 37: "CC1", 38: None, 39: None, 40: None, 41: None,
-    42: "CC2", 43: "USB_DM", 44: "USB_DP", 45: "SWDIO", 46: "SWCLK",
+    30: "BAL1_EN", 31: "BAL2_EN", 32: "CHG_QON", 33: "TCPP_DB", 34: "TCPP_FLT",
+    35: "CC2", 36: "CC1", 37: None, 38: None, 39: None, 40: None, 41: None,
+    42: None, 43: "USB_DM", 44: "USB_DP", 45: "SWDIO", 46: "SWCLK",
     47: None, 48: None, 49: None, 50: None, 51: None, 52: None, 53: None,
     54: None, 55: None, 56: None, 57: None, 58: None, 59: None,
     60: "CHG_SCL", 61: "CHG_SDA", 62: "CHG_STAT", 63: "LASER_EN", 64: None,
@@ -154,6 +156,16 @@ add("U8", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", {
     1: "USB_DP_CONN", 2: "GND", 3: "USB_DM_CONN", 4: "USB_DM", 5: "VBUS", 6: "USB_DP",
 }, USBLC6_PIN_NAMES, mpn="USBLC6-2SC6", note="USB D+/D- ESD protection")
 
+# --- USB-C CC/VBUS OVP protection -----------------------------------------
+add("U9", "TCPP01-M12", "Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.5mm_EP1.45x1.45mm", {
+    1: "CC2", 2: "GND", 3: "CC1", 4: "VBUS", 5: "TCPP_GATE", 6: "TCPP_VBUS_CTRL",
+    7: "CC1_CONN", 8: "VBUS_CONN", 9: "CC2_CONN", 10: "TCPP_DB", 11: "TCPP_FLT",
+    12: "3V3", 13: "GND",
+}, TCPP01_PIN_NAMES, mpn="TCPP01-M12", note="USB-C CC OVP + VBUS OVP/ESD, external N-MOS gate driver")
+add("T1", "AO3400A", "Package_TO_SOT_SMD:SOT-23", {
+    1: "TCPP_GATE", 2: "VBUS", 3: "VBUS_CONN",
+}, PMOS_PIN_NAMES, mpn="AO3400A", note="USB-C VBUS N-MOSFET (drain=connector, source=system)")
+
 # --- Power switches --------------------------------------------------------
 add("Q1", "AOD4185", "Package_TO_SOT_SMD:TO-252-2", {
     1: "LED_PGATE", 2: "LED_SW", 3: "Q1_SRC",
@@ -180,7 +192,7 @@ add("Q7", "2N7002", "Package_TO_SOT_SMD:SOT-23", {
 # --- Diodes ----------------------------------------------------------------
 add("D1", "SS54", "Diode_SMD:D_SMC", {1: "LED_SW", 2: "GND"}, DIODE_PIN_NAMES,
     mpn="SS54", note="5 A 40 V Schottky freewheel diode")
-add("D2", "SMBJ12A", "Diode_SMD:D_SMB", {1: "VBUS", 2: "GND"}, DIODE_PIN_NAMES,
+add("D2", "SMBJ12A", "Diode_SMD:D_SMB", {1: "VBUS_CONN", 2: "GND"}, DIODE_PIN_NAMES,
     mpn="SMBJ12A", note="VBUS TVS, 12 V standoff")
 
 # --- Inductors -------------------------------------------------------------
@@ -210,10 +222,10 @@ add("J3", "LASER 3P", "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical", {
     1: "LASER_OUT", 2: "GND", 3: "LASER_EN",
 }, {1: "VCC", 2: "GND", 3: "EN/TTL"}, note="Laser module, 2-wire or 3-wire")
 add("J4", "USB-C 16P", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", {
-    "A1": "GND", "A4": "VBUS", "A5": "CC1", "A6": "USB_DP_CONN", "A7": "USB_DM_CONN",
-    "A8": None, "A9": "VBUS", "A12": "GND", "B1": "GND", "B4": "VBUS",
-    "B5": "CC2", "B6": "USB_DP_CONN", "B7": "USB_DM_CONN", "B8": None,
-    "B9": "VBUS", "B12": "GND", "S1": "CHASSIS",
+    "A1": "GND", "A4": "VBUS_CONN", "A5": "CC1_CONN", "A6": "USB_DP_CONN", "A7": "USB_DM_CONN",
+    "A8": None, "A9": "VBUS_CONN", "A12": "GND", "B1": "GND", "B4": "VBUS_CONN",
+    "B5": "CC2_CONN", "B6": "USB_DP_CONN", "B7": "USB_DM_CONN", "B8": None,
+    "B9": "VBUS_CONN", "B12": "GND", "S1": "CHASSIS",
 }, {k: k for k in ["A1","A4","A5","A6","A7","A8","A9","A12","B1","B4","B5","B6","B7","B8","B9","B12","S1"]},
     mpn="TYPE-C-31-M-12", lcsc="C165948", note="USB-C receptacle, USB2.0 + PD")
 add("J5", "SWD 2x3", "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical", {
@@ -369,6 +381,20 @@ add_c("100nF", "3V3", "GND", note="MCU VDD decoupling")
 add_c("100nF", "3V3", "GND", note="VREF+ decoupling")
 add_c("100nF", "3V3", "GND", note="VBAT decoupling")
 add_c("100nF", "3V3", "GND", note="MCU spare decoupling")
+
+# ---------------------------------------------------------------------------
+# USB-C TCPP01-M12 protection passives
+# ---------------------------------------------------------------------------
+add_r("100k", "TCPP_GATE", "VBUS", mpn="100k", note="TCPP01 T1 gate-source pull-down")
+add_r("10k", "VBUS_CONN", "TCPP_VBUS_CTRL", mpn="10k 1%", note="TCPP01 VBUS OVP divider top")
+add_r("1.15k", "TCPP_VBUS_CTRL", "GND", mpn="1.15k 1%", note="TCPP01 VBUS OVP divider bottom (12.1 V)")
+add_r("10k", "3V3", "TCPP_FLT", mpn="10k", note="TCPP01 FLT pull-up")
+add_c("100nF/50V", "VBUS_CONN", "GND", mpn="100nF 50V X7R", note="TCPP01 VBUS ESD capacitor")
+add_c("1uF/25V", "VBUS_CONN", "GND", "Capacitor_SMD:C_0805_2012Metric", note="VBUS connector-side bulk")
+add_c("220pF/25V", "CC1_CONN", "GND", mpn="220pF 25V", note="CC1 line capacitance")
+add_c("220pF/25V", "CC2_CONN", "GND", mpn="220pF 25V", note="CC2 line capacitance")
+add_c("1uF/10V", "3V3", "GND", "Capacitor_SMD:C_0805_2012Metric", note="TCPP01 VCC decoupling")
+add_c("100nF", "3V3", "GND", note="TCPP01 VCC HF decoupling")
 
 # ---------------------------------------------------------------------------
 # Chassis isolation

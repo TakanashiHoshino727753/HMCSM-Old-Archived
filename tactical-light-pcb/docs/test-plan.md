@@ -15,6 +15,16 @@
 4. 检查 JP1 默认短接 1–2（5 V）；JP2 默认开路。
 5. 检查 J1/J2/J3/J5 方向与线序。
 
+## 1A. TCPP01-M12 CC/VBUS 保护
+
+1. 静态：USB-C VBUS_CONN 与系统 VBUS 之间应能测到 T1 体二极管/关断状态；T1 栅极–源极约 100 kΩ。
+2. 5 V 接入：VBUS_CTRL 应约 0.52 V；T1 导通，系统 VBUS ≈ 5 V；`status` 中 TCPP=ok。
+3. 9 V 接入：VBUS_CTRL 应约 0.93 V；T1 保持导通；PD 协商正常。
+4. 过压：用限流源把 VBUS_CONN 升到 12.5 V 以上，T1 应关断，系统 VBUS 跌落，FLT/ 拉低（`status` 显示 TCPP=fault）；降回 9 V 后恢复。
+5. CC OVP：通过 1 kΩ 向 CC1_CONN/CC2_CONN 注入 20 V（限流 10 mA），MCU PA8/PB15 电压应被钳位在安全范围，TCPP01 不应损坏；FLT/ 应变低。
+6. 死电池：用 0 V 电池/无电池模拟，插 5 V 充电器；TCPP01 应先提供 Rd 钳位，T1 导通给系统供电，MCU 启动后 PB13 拉高，CC 开关闭合，PD 可正常协商。
+7. 注意：USB-IF 认证需要送实验室做合规测试；本板只做功能与保护验证。
+
 ## 2. 充电与电源路径
 
 1. 仅接 USB-C 5 V 电源（限流 0.5 A），不接电池：

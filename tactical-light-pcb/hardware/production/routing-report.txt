@@ -4,20 +4,22 @@ Tactical Light Controller — Routing / DRC Summary
 Design:          tactical-light.kicad_pcb
 Board:           40 x 62 mm, 6 layers, 1.6 mm
 Stackup:         F.Cu / In1 GND / In2 SYS / In3 BAT_P / In4 GND / B.Cu
-Components:      139 footprints (incl. 4 mounting holes)
-Nets:            79 signal/power nets (netlist exports 80 incl. empty net)
-Tracks:          1404 track segments
-Vias:            210
+Components:      151 footprints (incl. 4 mounting holes)
+Nets:            86 signal/power nets (netlist exports 123 incl. unconnected pins)
+Tracks:          1625 track segments
+Vias:            219
 Zones:           6 (GND x4, SYS x1, BAT_P x1)
 
 Routing:
   Tool:          FreeRouting CLI 2.6.0
   Input:         tactical-light.dsn
   Output:        tactical-light.ses
-  Passes:        60
+  Passes:        60 + fallback strategies (continue / direct-first / fanout-retry /
+                 short-escape / open-escape)
   Result:        0 unrouted, 0 new violations (score 1000.00)
-  Notes:         Run2 used the short-escape fallback; final SES imported into
-                 KiCad 9 and all zones filled afterwards.
+  Notes:         Final open-escape fallback reached 0 unrouted; SES imported into
+                 KiCad 9 and all zones filled afterwards.  USB-C duplicate pads
+                 A4/B4 and A6/B6 were connected by the router in the final pass.
 
 DRC (kicad-cli pcb drc):
   Violations:    0
@@ -30,10 +32,15 @@ ERC (kicad-cli sch erc):
 
 Track widths:
   Default:       0.25 mm
-  BQ_BATP neck:  0.125 mm (short segment at U2 pin 18; board min 0.125 mm)
+  BQ_BATP:       0.25 mm (all segments)
+  Min width:     0.15 mm (short necks on BQ_PROG/CHG_SCL/etc.)
   Vias:          0.45 mm pad / 0.20 mm drill
   Clearance:     0.15 mm
   Edge:          0.05 mm
+
+Protection:
+  CC/VBUS OVP:   TCPP01-M12 + AO3400A high-side N-MOS; VBUS OVP ~12.1 V;
+                 CC OVP, ESD, dead-battery management; DB/ on PB13, FLT/ on PB14.
 
 Power delivery:
   SYS:           In2 full-board copper pour
